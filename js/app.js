@@ -6,16 +6,12 @@
 (function () {
   "use strict";
 
-  const ART = {
-    burger: "🍔", gyros: "🥙", bowl: "🍛", box: "🥡", fried: "🍗",
-    fries: "🍟", salad: "🥗", pancake: "🥞", sauce: "🥫", slush: "🍧", drink: "🥤",
-  };
-
   const CART_KEY = "beugro-burger-cart";
   const ORDER_EMAIL = "alfacafe.esztergom@gmail.com";
 
   const fmt = (n) => n.toLocaleString("hu-HU") + " Ft";
   const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => s.replace(/"/g, "&quot;");
 
   const itemById = Object.fromEntries(MENU_ITEMS.map((i) => [i.id, i]));
 
@@ -59,21 +55,22 @@
   /* ---------- Kedvencek ---------- */
   function renderFavorites() {
     const grid = $("#favoritesGrid");
-    grid.innerHTML = MENU_ITEMS.filter((i) => i.popular)
-      .map(
-        (i) => `
+    grid.innerHTML = FAVORITES.map(({ itemId, cutout, tag }) => {
+      const i = itemById[itemId];
+      if (!i) return "";
+      return `
         <article class="favorite-card">
-          <span class="favorite-flag">KEDVENC</span>
-          <div class="favorite-art" aria-hidden="true">${ART[i.art] || "🍽️"}</div>
+          <span class="favorite-tag">${tag}</span>
+          <div class="favorite-img">
+            <img src="${cutout}" alt="${esc(i.name)}" loading="lazy">
+          </div>
           <h3>${i.name}</h3>
-          <p>${i.desc}</p>
           <div class="favorite-foot">
-            <span class="price">${fmt(i.price)}</span>
+            <span class="price-chip">${fmt(i.price)}</span>
             <button class="add-btn" data-add="${i.id}">+ Kosárba</button>
           </div>
-        </article>`
-      )
-      .join("");
+        </article>`;
+    }).join("");
   }
 
   /* ---------- Étlap ---------- */
@@ -82,17 +79,45 @@
 
   function renderFilters() {
     const box = $("#categoryFilters");
-    const pills = [{ id: "all", label: "Összes", icon: "✨" }, ...MENU_CATEGORIES]
+    box.innerHTML = [{ id: "all", label: "Összes" }, ...MENU_CATEGORIES]
       .map(
         (c) => `
         <button class="filter-pill${c.id === activeCategory ? " active" : ""}"
                 data-cat="${c.id}" role="tab"
                 aria-selected="${c.id === activeCategory}">
-          ${c.icon} ${c.label}
+          ${c.label}
         </button>`
       )
       .join("");
-    box.innerHTML = pills;
+  }
+
+  function photoCard(i, idx) {
+    return `
+      <article class="menu-card" style="animation-delay:${Math.min(idx * 35, 350)}ms">
+        <div class="menu-card-media${i.cutout ? " contain" : ""}">
+          <img src="${i.img}" alt="${esc(i.name)}" loading="lazy">
+          <span class="price-chip">${fmt(i.price)}</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>${i.name}</h3>
+          <p>${i.desc}</p>
+          <div class="menu-card-foot">
+            <button class="add-btn" data-add="${i.id}">+ Kosárba</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function compactCard(i, idx) {
+    return `
+      <article class="menu-card compact" style="animation-delay:${Math.min(idx * 35, 350)}ms">
+        <div class="menu-card-body">
+          <h3>${i.name}</h3>
+          <p>${i.desc}</p>
+        </div>
+        <span class="compact-price">${fmt(i.price)}</span>
+        <button class="add-btn" data-add="${i.id}" aria-label="${esc(i.name)} kosárba">+</button>
+      </article>`;
   }
 
   function renderMenu() {
@@ -108,22 +133,7 @@
     });
 
     grid.innerHTML = items
-      .map(
-        (i, idx) => `
-        <article class="menu-card" style="animation-delay:${Math.min(idx * 35, 350)}ms">
-          <div class="menu-card-art" aria-hidden="true">${ART[i.art] || "🍽️"}</div>
-          <div class="menu-card-body">
-            <div class="menu-card-top">
-              <h3>${i.name}</h3>
-              <span class="price">${fmt(i.price)}</span>
-            </div>
-            <p>${i.desc}</p>
-            <div class="menu-card-foot">
-              <button class="add-btn" data-add="${i.id}">+ Kosárba</button>
-            </div>
-          </div>
-        </article>`
-      )
+      .map((i, idx) => (i.img ? photoCard(i, idx) : compactCard(i, idx)))
       .join("");
 
     $("#menuEmpty").hidden = items.length > 0;
@@ -142,6 +152,13 @@
     }
   }
 
+  function cartThumb(i) {
+    if (i.img) {
+      return `<img class="cart-item-thumb" src="${i.img}" alt="" loading="lazy">`;
+    }
+    return `<span class="cart-item-thumb letter" aria-hidden="true">${i.name[0]}</span>`;
+  }
+
   function renderCart() {
     const list = $("#cartItems");
     const entries = Object.entries(cart);
@@ -155,15 +172,15 @@
         const i = itemById[id];
         return `
         <div class="cart-item">
-          <span class="cart-item-art" aria-hidden="true">${ART[i.art] || "🍽️"}</span>
+          ${cartThumb(i)}
           <div class="cart-item-info">
             <h4>${i.name}</h4>
             <span class="price">${fmt(i.price * qty)}</span>
           </div>
           <div class="qty-controls">
-            <button class="qty-btn" data-dec="${id}" aria-label="${i.name} mennyiség csökkentése">−</button>
+            <button class="qty-btn" data-dec="${id}" aria-label="${esc(i.name)} mennyiség csökkentése">−</button>
             <span class="qty-value">${qty}</span>
-            <button class="qty-btn" data-inc="${id}" aria-label="${i.name} mennyiség növelése">+</button>
+            <button class="qty-btn" data-inc="${id}" aria-label="${esc(i.name)} mennyiség növelése">+</button>
           </div>
         </div>`;
       })
@@ -349,8 +366,7 @@
     const add = e.target.closest("[data-add]");
     if (add) {
       addToCart(add.dataset.add, 1);
-      const item = itemById[add.dataset.add];
-      toast(`${ART[item.art] || "🍽️"} ${item.name} a kosárban!`);
+      toast(`${itemById[add.dataset.add].name} a kosárban! ✔`);
       return;
     }
     const inc = e.target.closest("[data-inc]");

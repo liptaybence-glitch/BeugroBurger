@@ -8,10 +8,11 @@
   <meta property="og:title" content="Beugró Burger Esztergom">
   <meta property="og:description" content="Frissen sütött kézműves burgerek, gyros és jégkása Esztergom szívében. Rendelj online!">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a1f'/%3E%3Cpath d='M16 26c0-8 7-12 16-12s16 4 16 12z' fill='%23ffb703'/%3E%3Crect x='14' y='28' width='36' height='5' rx='2.5' fill='%234caf50'/%3E%3Crect x='13' y='35' width='38' height='6' rx='3' fill='%237b3f00'/%3E%3Cpath d='M16 44h32c0 5-7 8-16 8s-16-3-16-8z' fill='%23ffb703'/%3E%3C/svg%3E">
+  <meta property="og:image" content="img/hero-burger.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFC527'/%3E%3Cpath d='M16 26c0-8 7-12 16-12s16 4 16 12z' fill='%23131313'/%3E%3Crect x='14' y='28' width='36' height='5' rx='2.5' fill='%23e3342f'/%3E%3Crect x='13' y='35' width='38' height='6' rx='3' fill='%23131313'/%3E%3Cpath d='M16 44h32c0 5-7 8-16 8s-16-3-16-8z' fill='%23131313'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,9 +21,7 @@
   <header class="site-header" id="siteHeader">
     <nav class="nav container">
       <a href="#" class="brand" aria-label="Beugró Burger – főoldal">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="36" height="36"><circle cx="32" cy="32" r="30" fill="#ff5a1f"/><path d="M16 26c0-8 7-12 16-12s16 4 16 12z" fill="#ffb703"/><rect x="14" y="28" width="36" height="5" rx="2.5" fill="#4caf50"/><rect x="13" y="35" width="38" height="6" rx="3" fill="#7b3f00"/><path d="M16 44h32c0 5-7 8-16 8s-16-3-16-8z" fill="#ffb703"/></svg>
-        </span>
+        <span class="brand-badge" aria-hidden="true">B!</span>
         <span class="brand-text">BEUGRÓ<em>BURGER</em></span>
       </a>
 
@@ -35,11 +34,11 @@
         <li><a href="#rolunk">Rólunk</a></li>
         <li><a href="#rendeles">Rendelés</a></li>
         <li><a href="#kapcsolat">Kapcsolat</a></li>
-        <li class="nav-cta"><a href="#etlap" class="btn btn-primary btn-sm">Rendelj most</a></li>
+        <li class="nav-cta"><a href="#etlap" class="btn btn-yellow btn-sm">RENDELJ MOST</a></li>
       </ul>
 
       <button class="cart-button" id="cartButton" aria-label="Kosár megnyitása">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-count" id="cartCount" hidden>0</span>
       </button>
     </nav>
@@ -48,53 +47,28 @@
   <main>
     <!-- ===== Hero ===== -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-      </div>
       <div class="container hero-inner">
         <div class="hero-copy reveal">
-          <p class="hero-eyebrow">🍔 Street food • Esztergom szívében</p>
-          <h1 class="hero-title">
-            FRISSEN SÜTVE.<br>
-            <span class="accent">BRUTÁL JÓ</span><br>
-            BURGEREK.
-          </h1>
+          <p class="hero-eyebrow">STREET FOOD • ESZTERGOM SZÍVÉBEN</p>
+          <h1 class="hero-title">FRISSEN SÜTVE,<br>BRUTÁL JÓ<br><span class="outline">BURGEREK</span></h1>
           <p class="hero-lead">
             Kézműves és klasszikus burgerek, gyros, kebab box és óriás palacsinta –
-            minőségi alapanyagokból, bőséges adagokkal, igazi házias ízekkel.
+            minőségi alapanyagokból, bőséges adagokkal.
           </p>
           <div class="hero-actions">
-            <a href="#etlap" class="btn btn-primary btn-lg">Rendelj most</a>
-            <a href="#etlap" class="btn btn-ghost btn-lg">Étlap böngészése</a>
+            <a href="#etlap" class="btn btn-black btn-lg">RENDELJ MOST</a>
+            <a href="tel:+36202826185" class="btn btn-outline-black btn-lg">📞 +36 20 282 6185</a>
           </div>
           <div class="hero-badges">
-            <div class="badge-pill"><strong>4,8★</strong> 500+ értékelés</div>
-            <div class="badge-pill"><strong>50–90 perc</strong> kiszállítás</div>
-            <div class="badge-pill"><strong>100%</strong> friss alapanyag</div>
+            <span class="badge-pill">★ 4,8 <small>500+ értékelés</small></span>
+            <span class="badge-pill">🛵 <small>házhozszállítás</small></span>
+            <span class="badge-pill">🥩 <small>friss alapanyagok</small></span>
           </div>
         </div>
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="hero-burger">
-            <svg viewBox="0 0 320 320" class="hero-burger-svg">
-              <ellipse cx="160" cy="290" rx="120" ry="16" fill="rgba(0,0,0,.35)"/>
-              <path d="M60 130c0-45 45-70 100-70s100 25 100 70l-4 10H64z" fill="#f7a13c"/>
-              <path d="M60 130c0-45 45-70 100-70s100 25 100 70l-4 10H64z" fill="url(#bunShine)" opacity=".35"/>
-              <circle cx="120" cy="92" r="4" fill="#fff3d6"/><circle cx="150" cy="80" r="4" fill="#fff3d6"/><circle cx="185" cy="86" r="4" fill="#fff3d6"/><circle cx="212" cy="100" r="4" fill="#fff3d6"/><circle cx="98" cy="110" r="4" fill="#fff3d6"/><circle cx="165" cy="103" r="4" fill="#fff3d6"/>
-              <path d="M52 148h216c6 0 10 6 7 11-8 12-24 8-32 16s-22 8-30 2-20-2-26 4-18 6-26 0-18-8-26-2-22 6-30-4-20-4-28-14c-4-5-1-13 5-13z" fill="#5aa843"/>
-              <rect x="58" y="168" width="204" height="18" rx="9" fill="#ffc93c"/>
-              <path d="M62 190h196c4 0 7 4 6 8l-3 12c-24 10-178 10-202 0l-3-12c-1-4 2-8 6-8z" fill="#7b3f19"/>
-              <path d="M62 190h196c4 0 7 4 6 8l-1 5H57l-1-5c-1-4 2-8 6-8z" fill="#8f4c22"/>
-              <rect x="70" y="212" width="180" height="14" rx="7" fill="#e5533d"/>
-              <path d="M64 232h192c8 0 12 8 9 15-8 20-40 33-105 33S67 267 59 247c-3-7 1-15 5-15z" fill="#f7a13c"/>
-              <defs>
-                <linearGradient id="bunShine" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
-                  <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="hero-sticker">FRISSEN<br>SÜTVE</div>
+        <div class="hero-visual reveal">
+          <div class="hero-photo-wrap">
+            <img src="img/hero-burger.jpg" alt="Frissen sütött Beugró burger" class="hero-photo" width="900" height="900">
+            <div class="hero-sticker" aria-hidden="true">FRISSEN<br>SÜTVE</div>
           </div>
         </div>
       </div>
@@ -103,8 +77,8 @@
     <!-- ===== Futószalag ===== -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>BURGER</span><i>★</i><span>GYROS</span><i>★</i><span>KEBAB BOX</span><i>★</i><span>FALAFEL</span><i>★</i><span>JÉGKÁSA</span><i>★</i><span>ÓRIÁS PALACSINTA</span><i>★</i>
-        <span>BURGER</span><i>★</i><span>GYROS</span><i>★</i><span>KEBAB BOX</span><i>★</i><span>FALAFEL</span><i>★</i><span>JÉGKÁSA</span><i>★</i><span>ÓRIÁS PALACSINTA</span><i>★</i>
+        <span>BURGER</span><i>●</i><span>GYROS</span><i>●</i><span>KEBAB BOX</span><i>●</i><span>JÉGKÁSA</span><i>●</i><span>ÓRIÁS PALACSINTA</span><i>●</i><span>FALAFEL</span><i>●</i>
+        <span>BURGER</span><i>●</i><span>GYROS</span><i>●</i><span>KEBAB BOX</span><i>●</i><span>JÉGKÁSA</span><i>●</i><span>ÓRIÁS PALACSINTA</span><i>●</i><span>FALAFEL</span><i>●</i>
       </div>
     </div>
 
@@ -113,25 +87,25 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">A nép kedvencei</p>
-          <h2 class="section-title">EZEKÉRT JÖNNEK <span class="accent">VISSZA</span></h2>
+          <h2 class="section-title">EZEKÉRT JÖNNEK VISSZA</h2>
         </div>
         <div class="favorites-grid" id="favoritesGrid"><!-- JS tölti fel --></div>
       </div>
     </section>
 
     <!-- ===== Étlap ===== -->
-    <section class="section section-alt" id="etlap">
+    <section class="section section-cream" id="etlap">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">Étlap</p>
-          <h2 class="section-title">VÁLASSZ, KATTINTS, <span class="accent">KOSÁRBA!</span></h2>
+          <h2 class="section-title">VÁLASSZ, KATTINTS, KOSÁRBA!</h2>
           <p class="section-lead">Minden frissen, rendelésre készül. Válogass kategóriák szerint, és tedd kosárba a kedvenceidet.</p>
         </div>
 
         <div class="menu-toolbar reveal">
           <div class="category-filters" id="categoryFilters" role="tablist" aria-label="Étlap kategóriák"><!-- JS tölti fel --></div>
           <label class="menu-search">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="menuSearch" placeholder="Keresés az étlapon…" aria-label="Keresés az étlapon">
           </label>
         </div>
@@ -141,12 +115,28 @@
       </div>
     </section>
 
+    <!-- ===== CTA sáv ===== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <h2 class="cta-title">MEGJÖTT AZ ÉTVÁGYAD?</h2>
+        <p class="cta-lead">Rendelj pár kattintással, vagy hívj minket – mire ideérsz, elkészül.</p>
+        <div class="cta-actions">
+          <a href="#etlap" class="btn btn-yellow btn-lg">ÉTLAP MEGNYITÁSA</a>
+          <a href="tel:+36202826185" class="btn btn-outline-white btn-lg">+36 20 282 6185</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Rólunk ===== -->
     <section class="section" id="rolunk">
       <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="img/etterem.jpg" alt="Frissen sütött burgereink" width="900" height="675">
+          <div class="about-photo-badge">EST. ESZTERGOM<br>IMAHÁZ U. 3.</div>
+        </div>
         <div class="about-copy reveal">
           <p class="section-eyebrow">Rólunk</p>
-          <h2 class="section-title">CSAK EGY <span class="accent">BEUGRÓ</span>,<br>ÉS MÁR FALATOZOL IS</h2>
+          <h2 class="section-title">CSAK EGY BEUGRÓ,<br>ÉS MÁR FALATOZOL IS</h2>
           <p>
             A Beugró Burger Esztergom egyik legkedveltebb street food helye. Nálunk minden
             hamburger kizárólag minőségi alapanyagokból, frissen sütve készül – legyen szó
@@ -156,50 +146,43 @@
             A burgerek mellett gyrosszal, kebab boxszal, falafellel, ropogós köretekkel és
             óriás palacsintával is várunk. Nyáron pedig hűsítő jégkásával teszünk rá egy lapáttal!
           </p>
-          <ul class="about-usps">
-            <li>🥩 Frissen sütött, szaftos húspogácsák</li>
-            <li>🥗 Ropogós, friss zöldségek minden nap</li>
-            <li>🥤 Jégkása bár – tucatnyi ízben</li>
-            <li>📦 Elvitelre és házhozszállításra is</li>
-          </ul>
-        </div>
-        <div class="about-stats reveal">
-          <div class="stat-card"><strong>4,8★</strong><span>átlagos értékelés<br>500+ vélemény alapján</span></div>
-          <div class="stat-card"><strong>10+</strong><span>féle burger<br>a klasszikustól a brutálig</span></div>
-          <div class="stat-card"><strong>100%</strong><span>friss alapanyag,<br>házias ízek</span></div>
-          <div class="stat-card"><strong>1</strong><span>beugró a belvárosban –<br>Imaház utca 3.</span></div>
+          <div class="about-stats">
+            <div class="stat"><strong>4,8★</strong><span>500+ értékelés</span></div>
+            <div class="stat"><strong>10+</strong><span>féle burger</span></div>
+            <div class="stat"><strong>100%</strong><span>friss alapanyag</span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Rendelés ===== -->
-    <section class="section section-alt" id="rendeles">
+    <section class="section section-cream" id="rendeles">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">Rendelés</p>
-          <h2 class="section-title">ÍGY JUTSZ <span class="accent">BURGERHEZ</span></h2>
+          <h2 class="section-title">ÍGY JUTSZ BURGERHEZ</h2>
           <p class="section-lead">Válaszd a neked kényelmes módot – mi mindenképp frissen sütjük.</p>
         </div>
         <div class="order-grid">
           <article class="order-card reveal">
-            <div class="order-icon">🛒</div>
+            <div class="order-num">01</div>
             <h3>Online, itt az oldalon</h3>
             <p>Tedd kosárba a kedvenceidet az étlapról, add meg az adataidat, és már küldjük is a konyhára.</p>
-            <a href="#etlap" class="btn btn-primary">Étlap megnyitása</a>
+            <a href="#etlap" class="btn btn-black">Étlap megnyitása</a>
           </article>
           <article class="order-card reveal">
-            <div class="order-icon">📱</div>
+            <div class="order-num">02</div>
             <h3>Telefonon</h3>
             <p>Hívj minket nyitvatartási időben, és diktáld be a rendelésed – elvitelre vagy kiszállításra.</p>
-            <a href="tel:+36202826185" class="btn btn-outline">+36 20 282 6185</a>
+            <a href="tel:+36202826185" class="btn btn-outline-black">+36 20 282 6185</a>
           </article>
           <article class="order-card reveal">
-            <div class="order-icon">🛵</div>
+            <div class="order-num">03</div>
             <h3>Ételrendelő appokból</h3>
             <p>Megtalálsz minket a kedvenc ételrendelő oldaladon is – házhozszállítással Esztergomban és környékén.</p>
             <div class="order-links">
-              <a href="https://falatozz.hu/rendeles/esztergom/Beugro-Burger/" target="_blank" rel="noopener" class="btn btn-outline">Falatozz.hu</a>
-              <a href="https://www.foodora.hu/restaurant/ulv1/beugro-burger" target="_blank" rel="noopener" class="btn btn-outline">foodora</a>
+              <a href="https://falatozz.hu/rendeles/esztergom/Beugro-Burger/" target="_blank" rel="noopener" class="btn btn-outline-black">Falatozz.hu</a>
+              <a href="https://www.foodora.hu/restaurant/ulv1/beugro-burger" target="_blank" rel="noopener" class="btn btn-outline-black">foodora</a>
             </div>
           </article>
         </div>
@@ -211,7 +194,7 @@
       <div class="container contact-grid">
         <div class="reveal">
           <p class="section-eyebrow">Kapcsolat</p>
-          <h2 class="section-title">UGORJ BE <span class="accent">HOZZÁNK!</span></h2>
+          <h2 class="section-title">UGORJ BE HOZZÁNK!</h2>
           <ul class="contact-list">
             <li>
               <span class="contact-icon">📍</span>
@@ -273,7 +256,7 @@
   <div class="cart-overlay" id="cartOverlay" hidden></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Kosár" aria-hidden="true">
     <header class="cart-header">
-      <h2>Kosarad 🛒</h2>
+      <h2>KOSARAD</h2>
       <button class="cart-close" id="cartClose" aria-label="Kosár bezárása">✕</button>
     </header>
     <div class="cart-body">
@@ -285,7 +268,7 @@
         <span>Összesen</span>
         <strong id="cartTotal">0 Ft</strong>
       </div>
-      <button class="btn btn-primary btn-block" id="checkoutOpen">Tovább a rendeléshez</button>
+      <button class="btn btn-yellow btn-block" id="checkoutOpen">TOVÁBB A RENDELÉSHEZ</button>
       <button class="btn btn-ghost btn-block btn-sm" id="cartClear">Kosár ürítése</button>
     </footer>
   </aside>
@@ -294,7 +277,7 @@
   <div class="modal-overlay" id="checkoutOverlay" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
       <header class="modal-header">
-        <h2 id="checkoutTitle">Rendelés véglegesítése</h2>
+        <h2 id="checkoutTitle">RENDELÉS VÉGLEGESÍTÉSE</h2>
         <button class="cart-close" id="checkoutClose" aria-label="Bezárás">✕</button>
       </header>
 
@@ -321,8 +304,8 @@
         </label>
 
         <div class="checkout-actions">
-          <button type="submit" class="btn btn-primary btn-block">Rendelés elküldése e-mailben</button>
-          <button type="button" class="btn btn-outline btn-block" id="copyOrder">Rendelés másolása (telefonos leadáshoz)</button>
+          <button type="submit" class="btn btn-yellow btn-block">RENDELÉS ELKÜLDÉSE E-MAILBEN</button>
+          <button type="button" class="btn btn-outline-black btn-block" id="copyOrder">Rendelés másolása (telefonos leadáshoz)</button>
           <a class="btn btn-ghost btn-block" href="tel:+36202826185">Vagy hívj minket: +36 20 282 6185</a>
         </div>
         <p class="checkout-hint">Az „Elküldés” gomb a levelezőprogramodban nyitja meg az összeállított rendelést –
